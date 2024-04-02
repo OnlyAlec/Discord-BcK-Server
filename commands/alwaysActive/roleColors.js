@@ -1,8 +1,11 @@
 const { MessageEmbed } = require("discord.js");
 
 module.exports = {
-  name: "roles_colores",
-  description: "Se asiga el color elgido como rol",
+  auto: true,
+  data: new SlashCommandBuilder()
+    .setName("roleColors")
+    .setDescription("Asigna o cambia el color de tu rol!"),
+
   async execute(interaction) {
     try {
       await interaction.deferReply({ ephemeral: true });
@@ -180,36 +183,25 @@ function emoji(color) {
   switch (color) {
     case "Rojo":
       return "🟥";
-      break;
     case "Naranja":
       return "🟧";
-      break;
     case "Amarillo":
       return "🟨";
-      break;
     case "Verde":
       return "🟩";
-      break;
     case "Cian":
       return "🔵";
-      break;
     case "Azul":
       return "🟦";
-      break;
     case "Morado":
       return "🟪";
-      break;
     case "Rosa":
       return "🌸";
-      break;
     case "Cafe":
       return "🟫";
-      break;
     case "Blanco":
       return "⬜";
-      break;
     default:
       return null;
-      break;
   }
 }

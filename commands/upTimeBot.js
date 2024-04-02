@@ -3,7 +3,7 @@ const { MessageEmbed, MessageActionRow, MessageButton } = require("discord.js");
 
 module.exports = {
   data: new SlashCommandBuilder()
-    .setName("time_up")
+    .setName("upTimeBot")
     .setDescription("Muestra el tiempo que ha estado activo el servidor"),
   once: true,
 

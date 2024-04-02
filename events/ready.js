@@ -1,30 +1,29 @@
+const { Events } = require("discord.js");
+
+const cc = require("./utils/consoleColors.js");
+const bckConsole = new cc();
+
 module.exports = {
-  name: "ready",
+  name: Events.ClientReady,
   once: true,
   async execute(BcK) {
+    await require("../utils/deploy.js").execute();
+    await sleep(2500);
+
+    bckConsole.success(`Client ${BcK.user.tag} logged-in! 🆗`);
     const nowmoment = Intl.DateTimeFormat("es-MX", {
       timeStyle: "long",
     }).format(Date.now());
-    console.log(
-      `%cSesion iniciada como ${BcK.user.tag}! ${nowmoment}`,
-      "background: teal; color: white\n"
-    );
-    // Comandos a ejecutar
-    await require("../utils/deploy.js").execute();
-    await sleep(2500);
-    auto_commands();
+    // TODO: Cambiar a un embed, usando otra funcion
+    BcK.channels.cache
+      .get("832335604611547186")
+      .send(`> MAIN - Bot Encendido || ${nowmoment}`);
 
     BcK.user.setActivity("tus peticiones...", {
       type: "LISTENING",
     });
 
-    BcK.channels.cache
-      .get("832335604611547186")
-      .send(`> MAIN - Bot Encendido || ${nowmoment}`);
-
-    function auto_commands() {
-      BcK.auto_commands.forEach((command) => command.execute(BcK));
-    }
+    BcK.auto_commands.forEach((command) => command.execute(BcK));
 
     function sleep(ms) {
       return new Promise((resolve) => setTimeout(resolve, ms));

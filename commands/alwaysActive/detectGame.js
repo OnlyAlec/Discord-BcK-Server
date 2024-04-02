@@ -1,7 +1,13 @@
+const { SlashCommandBuilder } = require("@discordjs/builders");
+
 module.exports = {
-  name: "auto-detectgame",
-  description:
-    "Detecta que juego esta juganado y renombra el canal de [ Random ]",
+  auto: true,
+  data: new SlashCommandBuilder()
+    .setName("detectGame")
+    .setDescription(
+      "Detecta que juego esta juganado y renombra el canal de [ Random ]"
+    ),
+
   execute(BcK) {
     // ID canal que se conectan
     const id_ch_random = "833915268942135326";

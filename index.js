@@ -1,7 +1,10 @@
-// TODO: Agregar cooldown
-const fs = require("fs");
 require("dotenv").config();
+const fs = require("node:fs");
+const path = require("node:path");
 const { Client, Collection, Intents } = require("discord.js");
+
+const cc = require("./utils/consoleColors.js");
+const bckConsole = new cc();
 
 const BcK = new Client({
   intents: [
@@ -14,68 +17,48 @@ const BcK = new Client({
   partials: ["MESSAGE", "CHANNEL", "REACTION", "GUILD_MEMBER"],
 });
 
-const prefix = process.env.PREFIX_MAIN;
-const commandFolders = fs.readdirSync("./commands");
 BcK.commands = new Collection();
 BcK.auto_commands = new Collection();
 
+const foldersPath = path.join(__dirname, "commands");
+const commandFolders = fs.readdirSync(foldersPath);
+
+//* Command Handler
 for (const folder of commandFolders) {
+  const commandsPath = path.join(foldersPath, folder);
   const commandFiles = fs
-    .readdirSync(`./commands/${folder}`)
+    .readdirSync(commandsPath)
     .filter((file) => file.endsWith(".js"));
   for (const file of commandFiles) {
-    const command = require(`./commands/${folder}/${file}`);
-    if (command.data?.name !== undefined) {
-      BcK.commands.set(command.data.name, command);
-    } else if (command?.name.includes("auto")) {
-      BcK.auto_commands.set(command.name, command);
+    const filePath = path.join(commandsPath, file);
+    const command = require(filePath);
+    if ("data" in command && "execute" in command) {
+      if ("auto" in command) BcK.auto_commands.set(command.name, command);
+      else BcK.commands.set(command.data.name, command);
+    } else {
+      bckConsole.warning(
+        `[WARNING] ${filePath} Missing "data" or "execute" property. ❓`
+      );
     }
   }
 }
 
+//* Event Handler
+const eventsPath = path.join(__dirname, "events");
 const eventFiles = fs
-  .readdirSync("./events")
+  .readdirSync(eventsPath)
   .filter((file) => file.endsWith(".js"));
+
 for (const file of eventFiles) {
-  const event = require(`./events/${file}`);
+  const filePath = path.join(eventsPath, file);
+  const event = require(filePath);
   if (event.once) {
-    BcK.once(event.name, (...args) => event.execute(...args, BcK));
+    client.once(event.name, (...args) => event.execute(...args));
   } else {
-    BcK.on(event.name, (...args) => event.execute(...args, BcK));
+    client.on(event.name, (...args) => event.execute(...args));
   }
 }
 
-// CommandHandler
-BcK.on("interactionCreate", async (interaction) => {
-  if (!interaction.isCommand()) return;
-
-  const command = BcK.commands.get(interaction.commandName);
-  if (!command) return;
-  try {
-    await command.execute(interaction, BcK);
-  } catch (error) {
-    console.error(error);
-    await interaction.reply({
-      content: "Hubo un error al ejecutar este comando!",
-      ephemeral: true,
-    });
-    BcK.users.cache
-      .get("443998731310858242")
-      .send(
-        `Hubo un error en el modulo: ${prefix} **${interaction.commandName}**`
-      );
-    BcK.users.cache.get("443998731310858242").send(`\`\`\`${error}\`\`\``);
-  }
-});
-
-// Log In
-console.log("%c\tLog-in client...", "background: teal; color: white");
+//* Log In
+bckConsole.normal("Log-in client...");
 BcK.login(process.env.TOKEN);
-
-// Servidor WEB
-const http = require("http");
-const server = http.createServer((req, res) => {
-  res.writeHead(200);
-  res.end("ok");
-});
-server.listen(3000);

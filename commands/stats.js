@@ -2,6 +2,7 @@ const { SlashCommandBuilder } = require("@discordjs/builders");
 const { MessageEmbed, MessageActionRow, MessageButton } = require("discord.js");
 
 module.exports = {
+  auto: false,
   data: new SlashCommandBuilder()
     .setName("stats")
     .setDescription("Muestra las estadisticas basicas del servidor"),

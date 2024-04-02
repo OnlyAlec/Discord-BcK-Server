@@ -1,6 +1,4 @@
-/* eslint-disable max-len */
-/* eslint-disable no-useless-escape */
-// TODO: Exportar la parte que usa request => fetch
+// FIXME: Exportar la parte que usa request => axios
 
 const { SlashCommandBuilder } = require("@discordjs/builders");
 const { MessageEmbed } = require("discord.js");
@@ -9,9 +7,10 @@ const jsdom = require("jsdom");
 const { JSDOM } = jsdom;
 
 module.exports = {
+  auto: false,
   data: new SlashCommandBuilder()
-    .setName("mc_server")
-    .setDescription("Checa el estado del servidor mc!")
+    .setName("minecraftServerStatus")
+    .setDescription("Checa el estado de algun servidor de Minecraft!")
     .addStringOption((option) =>
       option
         .setName("ip")

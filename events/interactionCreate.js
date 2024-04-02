@@ -1,47 +1,45 @@
+const { Events } = require("discord.js");
+
+const cc = require("../utils/consoleColors.js");
+const bckConsole = new cc();
+
 module.exports = {
-  name: "interactionCreate",
-  async execute(interaction, BcK) {
-    console.log(
-      `%c=>\t${interaction.user.tag} en #${interaction.channel.name} provoco una interaccion!.\n`,
-      "color: white; background: purple;"
+  name: Events.InteractionCreate,
+  async execute(interaction) {
+    bckConsole.event(
+      `=>\t${interaction.user.tag} - #${interaction.channel.name} interaction!`
     );
-    if (interaction.customId !== undefined) {
-      const command = interaction.customId.split(" : ")[0];
-      console.log(
-        `%c=>\tCUSTOM_ID: ${interaction.customId}\n`,
-        "color: white; background: purple;"
+
+    if (!interaction.isChatInputCommand()) return;
+
+    const command = interaction.client.commands.get(interaction.commandName);
+
+    if (!command) {
+      bckConsole.failed(
+        `[ERROR] Command not found: ${interaction.commandName} 🚫`
       );
-      switch (command) {
-        case "set_command":
-          if (!interaction.isButton()) return;
-          BcK.commands
-            .find((command) => command.data.name === "set_command")
-            .execute(interaction, BcK);
-          break;
+      return;
+    }
 
-        case "stats":
-          if (!interaction.isButton()) return;
-          BcK.commands
-            .find((command) => command.data.name === "stats")
-            .execute(interaction, BcK);
-          break;
+    try {
+      await command.execute(interaction, BcK);
+    } catch (error) {
+      bckConsole.failed(`${error} 🚫`);
+      // TODO: Cambiar a un embed, usando otra funcion
+      BcK.users.cache
+        .get("443998731310858242")
+        .send(`**[ERROR - ${interaction.commandName}]**`);
 
-        case "embeds_playlists":
-          if (!interaction.isButton()) return;
-          // TODO: Poner a playlist dentro del cliente, sin que sea un auto-command
-          const playlists = require("../commands/auto_commands/playlists.js");
-          await playlists.execute(interaction, BcK);
-          break;
-
-        case "embeds_colors":
-          if (!interaction.isButton()) return;
-          const colores = require("../commands/Funciones-Embed/colores.js");
-          await colores.execute(interaction, BcK);
-          break;
-
-        default:
-          console.log("No se encuentra el comando!");
-          break;
+      if (interaction.replied || interaction.deferred) {
+        await interaction.followUp({
+          content: "Ups... Hubo un error al ejecutar el comando!",
+          ephemeral: true,
+        });
+      } else {
+        await interaction.reply({
+          content: "Ups... Hubo un error al ejecutar el comando!",
+          ephemeral: true,
+        });
       }
     }
   },

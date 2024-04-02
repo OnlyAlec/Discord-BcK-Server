@@ -1,42 +1,48 @@
 require("dotenv").config();
-const fs = require("fs");
-const { REST } = require("@discordjs/rest");
-const { Routes } = require("discord-api-types/v9");
+const { REST, Routes } = require("discord.js");
+const { clientId, guildId, token } = require("./config.json");
+const fs = require("node:fs");
+const path = require("node:path");
 
-module.exports = {
-  execute() {
-    let styles = ["background: white", "color: black"].join(";");
-    const commands = [];
-    const commandFolders = fs.readdirSync("./commands");
+const cc = require("./consoleColors.js");
+const bckConsole = new cc();
 
-    for (const folder of commandFolders) {
-      const commandFiles = fs
-        .readdirSync(`./commands/${folder}`)
-        .filter((file) => file.endsWith(".js"));
-      for (const file of commandFiles) {
-        const command = require(`.././commands/${folder}/${file}`);
-        if (command.data?.name !== undefined) {
-          commands.push(command.data.toJSON());
-        }
-      }
+const commands = [];
+const foldersPath = path.join(__dirname, "commands");
+const commandFolders = fs.readdirSync(foldersPath);
+
+for (const folder of commandFolders) {
+  const commandsPath = path.join(foldersPath, folder);
+  const commandFiles = fs
+    .readdirSync(commandsPath)
+    .filter((file) => file.endsWith(".js"));
+
+  for (const file of commandFiles) {
+    const filePath = path.join(commandsPath, file);
+    const command = require(filePath);
+    if ("data" in command && "execute" in command) {
+      commands.push(command.data.toJSON());
+    } else {
+      bckConsole.warning(
+        `[WARNING] ${filePath} Missing "data" or "execute" property. ❓`
+      );
     }
+  }
+}
 
-    const rest = new REST({ version: "9" }).setToken(process.env.TOKEN);
+const rest = new REST().setToken(token);
 
-    (async () => {
-      console.log("%cRecargando las apliaciones (/)", styles);
-      try {
-        await rest.put(
-          Routes.applicationGuildCommands(
-            process.env.CLIENTID,
-            process.env.GUILDID
-          ),
-          { body: commands }
-        );
-        console.log("%cSatisfactorio!\n", styles);
-      } catch (error) {
-        console.error(error);
-      }
-    })();
-  },
-};
+(async () => {
+  try {
+    bckConsole.event("Refreshing commands... 🔄");
+
+    const data = await rest.put(
+      Routes.applicationGuildCommands(clientId, guildId),
+      { body: commands }
+    );
+
+    bckConsole.success(`OK - ${data.length} Commands refreshed! 🚀`);
+  } catch (error) {
+    bckConsole.failed(`${error} 🚫`);
+  }
+})();

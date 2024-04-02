@@ -1,9 +1,14 @@
 const { MessageEmbed } = require("discord.js");
+const { SlashCommandBuilder } = require("@discordjs/builders");
 const fetch = require("node-fetch");
 
 module.exports = {
-  name: "auto-tetrio",
-  description: "Muestra las estadisticas que acabas de jugar en Tetris League",
+  auto: true,
+  data: new SlashCommandBuilder()
+    .setName("tetrioGameResult")
+    .setDescription(
+      "Muestra los resultados de la partida que acabas de jugar en Tetr.io!"
+    ),
   execute(BcK) {
     BcK.on("presenceUpdate", async (oldMember, newMember) => {
       const dataTetrio = newMember.activities.find(

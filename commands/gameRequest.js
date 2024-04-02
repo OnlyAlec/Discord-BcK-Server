@@ -1,19 +1,21 @@
-/* eslint-disable max-len */
 // TODO: Pasar lo de axios a fetch
 
 const axios = require("axios");
 const { SlashCommandBuilder } = require("@discordjs/builders");
 const { MessageEmbed, MessageActionRow, MessageButton } = require("discord.js");
+
 module.exports = {
+  auto: false,
   data: new SlashCommandBuilder()
-    .setName("game_pls")
-    .setDescription("Muestra lo que esta jugando la persona!")
+    .setName("gameRequest")
+    .setDescription("Muestra lo que esta jugando una persona del server!")
     .addUserOption((option) =>
       option
         .setName("usuario")
-        .setDescription("El usuario que quieres saber!")
+        .setDescription("Nombre de Usuario!")
         .setRequired(true)
     ),
+
   async execute(interaction) {
     await interaction.deferReply();
     console.log("%c⇢\t Game_Pls ", "background: #CE796B; color: white");
@@ -67,7 +69,7 @@ module.exports = {
         });
       } else if (userGame) {
         const act_to_search = userGame.name.toString().split(" ").join("-");
-        const urlsearch = `https://search.icons8.com/api/iconsets/v4/search?term=${act_to_search}-logo&amount=50&offset=0&platform=al&token=YMqw87VqiFXGKeStTwAQux2iX37tPM92nMQ4dhpC`;
+        const urlsearch = `https://search.icons8.com/api/iconsets/v4/search?term=${act_to_search}-logo&amount=50&offset=0&platform=al&token=${process.env.ICON_API}`;
         const icon = await getSearch(urlsearch);
         const game = new MessageEmbed()
           .setColor("RANDOM")

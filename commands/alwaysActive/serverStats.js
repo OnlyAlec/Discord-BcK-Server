@@ -1,6 +1,12 @@
+const { SlashCommandBuilder } = require("@discordjs/builders");
+
 module.exports = {
-  name: "auto-stats",
-  description: "Muestra las estadisticas del servidor en los vc",
+  auto: true,
+  data: new SlashCommandBuilder()
+    .setName("serverStats")
+    .setDescription(
+      "Cambia el nombre de los canales de voz con las estadisticas del servidor!"
+    ),
   execute(BcK) {
     let counter = 0;
 
