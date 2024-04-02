@@ -1,20 +1,19 @@
 require("dotenv").config();
 const fs = require("node:fs");
 const path = require("node:path");
-const { Client, Collection, Intents } = require("discord.js");
+const { Client, Collection, GatewayIntentBits } = require("discord.js");
 
 const cc = require("./utils/consoleColors.js");
 const bckConsole = new cc();
 
 const BcK = new Client({
   intents: [
-    Intents.FLAGS.GUILDS,
-    Intents.FLAGS.GUILD_MEMBERS,
-    Intents.FLAGS.GUILD_MESSAGES,
-    Intents.FLAGS.GUILD_PRESENCES,
-    Intents.FLAGS.GUILD_VOICE_STATES,
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent,
+    GatewayIntentBits.GuildPresences,
+    GatewayIntentBits.GuildMembers,
   ],
-  partials: ["MESSAGE", "CHANNEL", "REACTION", "GUILD_MEMBER"],
 });
 
 BcK.commands = new Collection();
@@ -33,11 +32,12 @@ for (const folder of commandFolders) {
     const filePath = path.join(commandsPath, file);
     const command = require(filePath);
     if ("data" in command && "execute" in command) {
-      if ("auto" in command) BcK.auto_commands.set(command.name, command);
+      if ("auto" in command && command?.auto == true)
+        BcK.auto_commands.set(command.data.name, command);
       else BcK.commands.set(command.data.name, command);
     } else {
       bckConsole.warning(
-        `[WARNING] ${filePath} Missing "data" or "execute" property. ❓`
+        `[WARNING] ${filePath} Missing "data" or "execute" property. ❓`,
       );
     }
   }
@@ -53,9 +53,9 @@ for (const file of eventFiles) {
   const filePath = path.join(eventsPath, file);
   const event = require(filePath);
   if (event.once) {
-    client.once(event.name, (...args) => event.execute(...args));
+    BcK.once(event.name, (...args) => event.execute(...args));
   } else {
-    client.on(event.name, (...args) => event.execute(...args));
+    BcK.on(event.name, (...args) => event.execute(...args));
   }
 }
 

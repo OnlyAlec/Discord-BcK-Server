@@ -1,9 +1,8 @@
-const { SlashCommandBuilder } = require("@discordjs/builders");
-const { MessageEmbed, MessageActionRow, MessageButton } = require("discord.js");
+const { SlashCommandBuilder } = require('discord.js');const { MessageEmbed, MessageActionRow, MessageButton } = require("discord.js");
 
 module.exports = {
   data: new SlashCommandBuilder()
-    .setName("upTimeBot")
+    .setName("uptime-bot")
     .setDescription("Muestra el tiempo que ha estado activo el servidor"),
   once: true,
 

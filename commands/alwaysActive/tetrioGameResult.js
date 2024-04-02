@@ -1,11 +1,12 @@
-const { MessageEmbed } = require("discord.js");
-const { SlashCommandBuilder } = require("@discordjs/builders");
-const fetch = require("node-fetch");
+const { SlashCommandBuilder, MessageEmbed } = require("discord.js");
+// TODO: Cambiar a axios
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: fetch }) => fetch(...args));
 
 module.exports = {
   auto: true,
   data: new SlashCommandBuilder()
-    .setName("tetrioGameResult")
+    .setName("tetriogameresult")
     .setDescription(
       "Muestra los resultados de la partida que acabas de jugar en Tetr.io!"
     ),

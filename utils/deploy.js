@@ -1,6 +1,5 @@
 require("dotenv").config();
 const { REST, Routes } = require("discord.js");
-const { clientId, guildId, token } = require("./config.json");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -8,7 +7,7 @@ const cc = require("./consoleColors.js");
 const bckConsole = new cc();
 
 const commands = [];
-const foldersPath = path.join(__dirname, "commands");
+const foldersPath = path.join(__dirname, "..", "commands");
 const commandFolders = fs.readdirSync(foldersPath);
 
 for (const folder of commandFolders) {
@@ -24,21 +23,24 @@ for (const folder of commandFolders) {
       commands.push(command.data.toJSON());
     } else {
       bckConsole.warning(
-        `[WARNING] ${filePath} Missing "data" or "execute" property. ❓`
+        `[WARNING] ${filePath} Missing "data" or "execute" property. ❓`,
       );
     }
   }
 }
 
-const rest = new REST().setToken(token);
+const rest = new REST().setToken(process.env.TOKEN);
 
 (async () => {
   try {
     bckConsole.event("Refreshing commands... 🔄");
 
     const data = await rest.put(
-      Routes.applicationGuildCommands(clientId, guildId),
-      { body: commands }
+      Routes.applicationGuildCommands(
+        process.env.CLIENTID,
+        process.env.GUILDID,
+      ),
+      { body: commands },
     );
 
     bckConsole.success(`OK - ${data.length} Commands refreshed! 🚀`);

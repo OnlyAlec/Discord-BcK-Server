@@ -7,7 +7,7 @@ module.exports = {
   name: Events.InteractionCreate,
   async execute(interaction) {
     bckConsole.event(
-      `=>\t${interaction.user.tag} - #${interaction.channel.name} interaction!`
+      `=>\t${interaction.user.tag} - #${interaction.channel.name} interaction!`,
     );
 
     if (!interaction.isChatInputCommand()) return;
@@ -16,7 +16,7 @@ module.exports = {
 
     if (!command) {
       bckConsole.failed(
-        `[ERROR] Command not found: ${interaction.commandName} 🚫`
+        `[ERROR] Command not found: ${interaction.commandName} 🚫`,
       );
       return;
     }

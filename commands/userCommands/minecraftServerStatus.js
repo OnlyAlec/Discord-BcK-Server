@@ -1,15 +1,15 @@
-// FIXME: Exportar la parte que usa request => axios
-
-const { SlashCommandBuilder } = require("@discordjs/builders");
+const { SlashCommandBuilder } = require("discord.js");
 const { MessageEmbed } = require("discord.js");
-const fetch = require("node-fetch");
 const jsdom = require("jsdom");
 const { JSDOM } = jsdom;
+// TODO: Cambiar a axios
+const fetch = (...args) =>
+  import("node-fetch").then(({ default: fetch }) => fetch(...args));
 
 module.exports = {
   auto: false,
   data: new SlashCommandBuilder()
-    .setName("minecraftServerStatus")
+    .setName("minecraft-server-status")
     .setDescription("Checa el estado de algun servidor de Minecraft!")
     .addStringOption((option) =>
       option

@@ -1,5 +1,4 @@
-const { SlashCommandBuilder } = require("@discordjs/builders");
-const { MessageEmbed, MessageActionRow, MessageButton } = require("discord.js");
+const { SlashCommandBuilder } = require('discord.js');const { MessageEmbed, MessageActionRow, MessageButton } = require("discord.js");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -10,7 +9,7 @@ module.exports = {
   async execute(interaction) {
     console.log(
       `%c❖ \t Se envio un embed colors `,
-      "background: #AD8BF0; color: white"
+      "background: #AD8BF0; color: white",
     );
     await interaction.deferReply();
 
@@ -23,7 +22,7 @@ module.exports = {
         url: "https://github.com/OnlyAlec/Discord-BcK-Server",
       })
       .setDescription(
-        "*Claro que si, un poco de personalización a tu nombre no esta mal, aquí tienes lo colores que te puedes poner para que aparezca en tu nombre.* <a:blobDance:878353650815221781>"
+        "*Claro que si, un poco de personalización a tu nombre no esta mal, aquí tienes lo colores que te puedes poner para que aparezca en tu nombre.* <a:blobDance:878353650815221781>",
       )
       .addFields(
         {
@@ -75,7 +74,7 @@ module.exports = {
           name: "Blanco      ⬜",
           value: "\u200B",
           inline: true,
-        }
+        },
       )
       .setFooter({
         text: "Acuerdate necesitas darle click a uno de los botones de abajo! 👇🏻",
@@ -106,7 +105,7 @@ module.exports = {
         .setCustomId(`${this.data.name} : 🔵`)
         .setLabel("")
         .setStyle("SECONDARY")
-        .setEmoji("🔵")
+        .setEmoji("🔵"),
     );
 
     const select2 = new MessageActionRow().addComponents(
@@ -134,7 +133,7 @@ module.exports = {
         .setCustomId(`${this.data.name} : 🟪`)
         .setLabel("")
         .setStyle("SECONDARY")
-        .setEmoji("🟪")
+        .setEmoji("🟪"),
     );
 
     await interaction.editReply({

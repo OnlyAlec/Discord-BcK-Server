@@ -1,9 +1,8 @@
-const { SlashCommandBuilder } = require("@discordjs/builders");
-
+const { SlashCommandBuilder } = require("discord.js");
 module.exports = {
   auto: true,
   data: new SlashCommandBuilder()
-    .setName("serverStats")
+    .setName("serverstats")
     .setDescription(
       "Cambia el nombre de los canales de voz con las estadisticas del servidor!"
     ),

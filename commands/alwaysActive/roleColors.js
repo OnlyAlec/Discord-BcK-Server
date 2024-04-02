@@ -1,9 +1,9 @@
 const { MessageEmbed } = require("discord.js");
-
+const { SlashCommandBuilder } = require('discord.js');
 module.exports = {
   auto: true,
   data: new SlashCommandBuilder()
-    .setName("roleColors")
+    .setName("rolecolors")
     .setDescription("Asigna o cambia el color de tu rol!"),
 
   async execute(interaction) {
@@ -60,7 +60,7 @@ module.exports = {
         default:
           console.log(
             "%c⇢\t Error color no existente " + color,
-            "background: #CE796B; color: white"
+            "background: #CE796B; color: white",
           );
           break;
       }
@@ -98,7 +98,7 @@ async function remove_Rol(rol, interaction) {
       if (!error) {
         console.log(
           "%c⇢\t Se quito rol: " + rol.name,
-          "background: #CE796B; color: white"
+          "background: #CE796B; color: white",
         );
       } else return error;
     });
@@ -110,7 +110,7 @@ async function set_rol(color, interaction) {
   const user = interaction.member;
   const roles = await interaction.guild.roles.fetch();
   const user_Rol = roles.find(
-    (color_rol) => color_rol.name === "< " + color + " >"
+    (color_rol) => color_rol.name === "< " + color + " >",
   );
   await user.roles
     .add(user_Rol)
@@ -119,7 +119,7 @@ async function set_rol(color, interaction) {
       if (!error) {
         console.log(
           "%c⇢\t Rol asignado: " + user_Rol.name,
-          "background: #CE796B; color: white"
+          "background: #CE796B; color: white",
         );
       } else return error;
     });
@@ -161,7 +161,7 @@ async function embeds(interaction, color_Old, color_New) {
         name: "Nuevo Color",
         value: `${color_New}   ${emoji_New}`,
         inline: true,
-      }
+      },
     );
 
   if (color_Old) {

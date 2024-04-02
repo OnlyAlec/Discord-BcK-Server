@@ -1,13 +1,13 @@
+require("../utils/deploy.js");
 const { Events } = require("discord.js");
 
-const cc = require("./utils/consoleColors.js");
+const cc = require("./../utils/consoleColors.js");
 const bckConsole = new cc();
 
 module.exports = {
   name: Events.ClientReady,
   once: true,
   async execute(BcK) {
-    await require("../utils/deploy.js").execute();
     await sleep(2500);
 
     bckConsole.success(`Client ${BcK.user.tag} logged-in! 🆗`);
