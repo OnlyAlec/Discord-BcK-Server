@@ -1,4 +1,11 @@
+# Carpetas
+/dist
+/temp
 node_modules/
+# Archivos
+/**/config/**/*.json
+*.tsbuildinfo
 .eslintcache
 .env
-.vscode
+.env.test
+.env.production
